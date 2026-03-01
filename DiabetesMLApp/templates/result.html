@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Prediction Result</h1>
+
+    <div class="result-card">
+      {% if prediction == 1 %}
+        <p class="danger">⚠️ You are <b>Diabetic</b></p>
+      {% else %}
+        <p class="success">✅ You are <b>NOT Diabetic</b></p>
+      {% endif %}
+
+      <p class="probability">Probability: <b>{{ probability }}%</b></p>
+    </div>
+
+    <div class="button-group">
+      <a href="/" class="btn blue">⬅ Go Back</a>
+      <a href="/dashboard" class="btn green">📊 View Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>
